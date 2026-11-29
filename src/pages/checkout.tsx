@@ -9,7 +9,7 @@ export function CheckoutPage() {
   const newCheckout = isFeatureEnabled("new_checkout");
   const buttonColour = isFeatureEnabled("checkout_button") ? getValue("checkout_button") : "royalblue";
   const showPricingGrid = isFeatureEnabled("checkout_pricing");
-  const expressPay = isFeatureEnabled("new_chekout"); // typo
+  const expressPay = isFeatureEnabled("new_checkout"); // typo
 
   const pay = () => charge({ userId: "demo", amountCents: 4200 }).then((r) => setReceipt(r.reference));
 
