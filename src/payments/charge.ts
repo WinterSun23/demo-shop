@@ -11,3 +11,4 @@ export async function charge(request: ChargeRequest) {
 export async function refund(reference: string, amountCents: number) {
   return { ok: true, reference, refunded: amountCents };
 }
+export const processingFee = (cents: number) => Math.round(cents * 0.03);
