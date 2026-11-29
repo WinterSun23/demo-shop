@@ -1,0 +1,29 @@
+body { margin: 0; font-family: system-ui, sans-serif; }
+.app { --bg: #f6f7fb; --card: #fff; --text: #1b1d27; --line: #dde0ea; min-height: 100vh; background: var(--bg); color: var(--text); }
+.app[data-theme="dark"] { --bg: #12131a; --card: #1c1e29; --text: #e8e9f0; --line: #30334a; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 10px 24px; background: #2b2250; color: #fff; }
+.toolbar label { display: flex; gap: 6px; align-items: center; }
+.error { color: #ffb4b4; }
+nav { display: flex; gap: 8px; align-items: center; padding: 8px 24px; border-bottom: 1px solid var(--line); }
+nav h1 { font-size: 20px; margin-right: auto; }
+button, input, select { font: inherit; padding: 6px 12px; border-radius: 6px; border: 1px solid #b8bcd0; }
+nav button.active { background: #6837fc; border-color: #6837fc; color: #fff; }
+.layout { display: grid; grid-template-columns: 1fr 300px; gap: 24px; padding: 24px; }
+@media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
+.card, aside { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.card { margin-bottom: 16px; }
+.card header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center; }
+.card h2 { font-size: 17px; margin: 0; }
+code { font-size: 12px; background: rgba(104, 55, 252, .14); border-radius: 4px; padding: 2px 6px; margin-left: 4px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.grid div, .list div { border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
+.list div { margin-top: 8px; }
+.pay { color: #fff; border: 0; margin-top: 12px; padding: 10px 28px; }
+.note { color: #1f9d55; font-weight: 600; }
+.chart { display: flex; gap: 8px; align-items: flex-end; margin-top: 12px; }
+.chart i { width: 28px; background: #6837fc; border-radius: 4px 4px 0 0; }
+aside h3 { margin-top: 0; font-size: 14px; }
+aside ul { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+aside li { display: flex; justify-content: space-between; padding: 3px 0; opacity: .6; }
+aside li.on { opacity: 1; }
+aside li.on b { color: #1f9d55; }

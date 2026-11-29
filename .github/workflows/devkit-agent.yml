@@ -1,0 +1,81 @@
+# Flagsmith DevKit. Required secrets: FLAGSMITH_API_URL, FLAGSMITH_ADMIN_KEY (reachable from the runner).
+# Optional model: secret DEVKIT_LLM_API_KEY, variables DEVKIT_LLM_BASE_URL and DEVKIT_LLM_MODEL.
+name: Flagsmith DevKit
+
+on:
+  pull_request:
+  issue_comment:
+    types: [created]
+  issues:
+    types: [labeled]
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  review:
+    if: github.event_name == 'pull_request'
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: FLASH2332/devkit-flagsmith/packages/action@main
+        with:
+          mode: check
+          working-directory: "."
+          flagsmith-api-url: ${{ secrets.FLAGSMITH_API_URL }}
+          flagsmith-admin-key: ${{ secrets.FLAGSMITH_ADMIN_KEY }}
+          llm-api-key: ${{ secrets.DEVKIT_LLM_API_KEY }}
+          llm-base-url: ${{ vars.DEVKIT_LLM_BASE_URL }}
+          llm-model: ${{ vars.DEVKIT_LLM_MODEL }}
+
+  flag-command:
+    if: github.event_name == 'issue_comment' && contains(github.event.comment.body, '/flag ')
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v5
+      - uses: FLASH2332/devkit-flagsmith/packages/action@main
+        with:
+          mode: flag-command
+          working-directory: "."
+          flagsmith-api-url: ${{ secrets.FLAGSMITH_API_URL }}
+          flagsmith-admin-key: ${{ secrets.FLAGSMITH_ADMIN_KEY }}
+          llm-api-key: ${{ secrets.DEVKIT_LLM_API_KEY }}
+          llm-base-url: ${{ vars.DEVKIT_LLM_BASE_URL }}
+          llm-model: ${{ vars.DEVKIT_LLM_MODEL }}
+
+  feature-issue:
+    if: github.event_name == 'issues' && github.event.label.name == 'feature'
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v5
+      - uses: FLASH2332/devkit-flagsmith/packages/action@main
+        with:
+          mode: feature-issue
+          working-directory: "."
+          flagsmith-api-url: ${{ secrets.FLAGSMITH_API_URL }}
+          flagsmith-admin-key: ${{ secrets.FLAGSMITH_ADMIN_KEY }}
+          llm-api-key: ${{ secrets.DEVKIT_LLM_API_KEY }}
+          llm-base-url: ${{ vars.DEVKIT_LLM_BASE_URL }}
+          llm-model: ${{ vars.DEVKIT_LLM_MODEL }}
+
+  stale-cleanup:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v5
+      - uses: FLASH2332/devkit-flagsmith/packages/action@main
+        with:
+          mode: stale-cleanup
+          working-directory: "."
+          flagsmith-api-url: ${{ secrets.FLAGSMITH_API_URL }}
+          flagsmith-admin-key: ${{ secrets.FLAGSMITH_ADMIN_KEY }}
+          llm-api-key: ${{ secrets.DEVKIT_LLM_API_KEY }}
+          llm-base-url: ${{ vars.DEVKIT_LLM_BASE_URL }}
+          llm-model: ${{ vars.DEVKIT_LLM_MODEL }}

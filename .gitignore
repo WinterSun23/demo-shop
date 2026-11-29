@@ -3,3 +3,5 @@
 .flagsmith-local.json
 .devkit-cache.json
 .mcp.json
+node_modules/
+dist/

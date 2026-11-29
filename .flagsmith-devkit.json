@@ -19,5 +19,8 @@
       "**/venv/**",
       "**/*.generated.*"
     ]
+  },
+  "codegen": {
+    "typescript": "src/flags.generated.ts"
   }
 }

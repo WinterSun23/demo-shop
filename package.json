@@ -3,6 +3,16 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "devkit": "node \"c:/Users/jayad/.vscode/extensions/flagsmith-devkit.flagsmith-devkit-0.1.0/dist/cli.js\""
-  }
+    "dev": "vite",
+    "build": "vite build",
+    "metrics": "node metrics-server.mjs"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "vite": "5.4.21"
+  },
+  "type": "module"
 }
