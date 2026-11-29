@@ -1,0 +1,28 @@
+experiments:
+  # 1. Simple: one flag, nothing else touches its file.
+  - name: search_relevance
+    flags: [search_v2]
+    owner: "@carol"
+    status: running
+
+  # 2. Collision: both change the checkout page with no layer, so results get mixed up.
+  - name: checkout_button_test
+    flags: [checkout_button]
+    owner: "@alice"
+    status: running
+  - name: checkout_pricing_test
+    flags: [checkout_pricing]
+    owner: "@bob"
+    status: running
+
+  # 3. Layered: both change the cart page, but a user is only ever in one of them.
+  - name: shipping_offer_test
+    flags: [express_shipping]
+    owner: "@dana"
+    status: running
+    layer: cart
+  - name: recommendations_test
+    flags: [recommendations_carousel, search_ranking]
+    owner: "@erin"
+    status: running
+    layer: cart
