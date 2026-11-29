@@ -1,0 +1,23 @@
+{
+  "apiUrl": "http://localhost:8000/api/v1",
+  "projectId": 1,
+  "environments": [
+    "development",
+    "staging",
+    "production"
+  ],
+  "defaultEnvironment": "development",
+  "protectedEnvironments": [
+    "production"
+  ],
+  "scan": {
+    "exclude": [
+      "**/node_modules/**",
+      "**/dist/**",
+      "**/build/**",
+      "**/.venv/**",
+      "**/venv/**",
+      "**/*.generated.*"
+    ]
+  }
+}

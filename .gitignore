@@ -1,0 +1,5 @@
+.env
+.flagsmith-devkit/
+.flagsmith-local.json
+.devkit-cache.json
+.mcp.json
